@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1"><title>PulsePlot · Capture review</title>
+    <style>
+    *{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#102e35;font:16px/1.55 system-ui}
+    main{max-width:920px;margin:auto;padding:5vw 18px}header,footer,small{font:13px/1.6 monospace}
+    header{color:#165c54;letter-spacing:1px}h1{font-size:clamp(32px,5vw,55px);letter-spacing:-2px;margin:8px 0}
+    h2{font:600 17px monospace;margin:0 0 18px;overflow-wrap:anywhere}b{display:block;font-size:26px}
+    article{background:white;border:1px solid #d3ded9;border-radius:14px;padding:24px;margin:24px 0}
+    section{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+    .chart{display:flex;gap:3px;align-items:flex-end;position:relative;height:134px;margin:27px 0 10px;background:#f7faf7}
+    i{flex:1;max-width:70px;border-radius:4px 4px 0 0;position:relative;background:#187b70}
+    .late{background:#cb5329}.line{position:absolute;border-top:2px dashed #345251;inset-inline:0;z-index:1}
+    span{display:none;position:absolute;bottom:100%;white-space:nowrap;background:#102e35;color:white;padding:4px;z-index:2}
+    i:hover span{display:block}footer,small{color:#526661}
+    </style><main><header>PULSEPLOT / QNX 8.0 · Synthetic example</header>
+    <h1>1 gap over 25 ms</h1>
+    <p>12 events · 2 streams · 0 unparsed lines</p>
+    <p>Orange bars exceed the dashed budget. Each stream keeps its own vertical scale.
+    Breaks mark backwards time or an oldest-packet flag. Logging gaps alone cannot establish missed deadlines.</p>
+    <article><h2>pulseprobe.412 / ticks / 71</h2><section><div><small>Events</small><b>7</b></div><div><small>Over budget</small><b>1</b></div><div><small>P95 · ms</small><b>60</b></div><div><small>Peak · ms</small><b>60</b></div><div><small>Warnings+</small><b>1</b></div><div><small>Breaks</small><b>0</b></div></section>
+        <div class="chart"><div class="line" style="bottom:41.67%"></div><i class="ok" style="height:33.33%"><span>20 ms</span></i><i class="ok" style="height:35.00%"><span>21 ms</span></i><i class="late" style="height:100.00%"><span>60 ms</span></i><i class="ok" style="height:33.33%"><span>20 ms</span></i><i class="ok" style="height:33.33%"><span>20 ms</span></i><i class="ok" style="height:33.33%"><span>20 ms</span></i></div>
+        <footer>Last 6 of 6 valid intervals · Peak at input lines 5 → 9</footer></article><article><h2>pulseprobe.518 / ticks / 71</h2><section><div><small>Events</small><b>5</b></div><div><small>Over budget</small><b>0</b></div><div><small>P95 · ms</small><b>21</b></div><div><small>Peak · ms</small><b>21</b></div><div><small>Warnings+</small><b>0</b></div><div><small>Breaks</small><b>0</b></div></section>
+        <div class="chart"><div class="line" style="bottom:100.00%"></div><i class="ok" style="height:84.00%"><span>21 ms</span></i><i class="ok" style="height:80.00%"><span>20 ms</span></i><i class="ok" style="height:80.00%"><span>20 ms</span></i><i class="ok" style="height:80.00%"><span>20 ms</span></i></div>
+        <footer>Last 4 of 4 valid intervals · Peak at input lines 2 → 4</footer></article><footer>Local report · Message bodies excluded</footer></main></html>

@@ -1,0 +1,12 @@
+1797152000.910   pulseprobe.412   ticks*   71   SLOG2_INFO   seq=0
+1797152000.920   pulseprobe.518   ticks*   71   SLOG2_INFO   seq=0
+1797152000.930   pulseprobe.412   ticks    71   SLOG2_INFO   seq=1
+1797152000.941   pulseprobe.518   ticks    71   SLOG2_INFO   seq=1
+1797152000.951   pulseprobe.412   ticks    71   SLOG2_INFO   seq=2
+1797152000.961   pulseprobe.518   ticks    71   SLOG2_INFO   seq=2
+1797152000.981   pulseprobe.518   ticks    71   SLOG2_INFO   seq=3
+1797152001.001   pulseprobe.518   ticks    71   SLOG2_INFO   seq=4
+1797152001.011   pulseprobe.412   ticks    71   SLOG2_WARNING   seq=3
+1797152001.031   pulseprobe.412   ticks    71   SLOG2_INFO   seq=4
+1797152001.051   pulseprobe.412   ticks    71   SLOG2_INFO   seq=5
+1797152001.071   pulseprobe.412   ticks    71   SLOG2_INFO   seq=6
