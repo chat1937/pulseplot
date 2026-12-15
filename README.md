@@ -17,6 +17,23 @@ Each stream groups a buffer set including its PID, a buffer name and a numeric c
 
 Use a single buffer set for focused analysis and captures below 150,000 lines. Use ordinary process and buffer names with letters, numbers, dots, underscores or hyphens. Omit color and thread-ID flags. Check the skipped-line count before interpreting results. A missing valid stream causes a nonzero exit.
 
+## Check continuity across event codes
+
+The [QNX 8.0 export format](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/slog2info.html) marks the oldest packet in a buffer with `*`. PulsePlot conservatively starts a new segment for every code in that process and buffer when the marker appears or its clock moves backwards. A break counts one discarded pair of successive events in a stream, even if several segment changes occur between them. An initial marker alone counts zero breaks.
+
+Try these four synthetic rows at a budget of 25 ms.
+
+```text
+10.000 app.123 ticks  71 SLOG2_INFO a
+10.020 app.123 ticks* 72 SLOG2_INFO b
+10.060 app.123 ticks  71 SLOG2_INFO c
+10.080 app.123 ticks  71 SLOG2_INFO d
+```
+
+Code 71 crosses the boundary at line 2. Its only valid interval is 20 ms between lines 3 and 4. Remove the asterisk and the 60 ms gap between lines 1 and 3 is also valid and over budget. A marker from another PID or buffer leaves this stream intact. This policy depends on visible boundaries. Analyze independent exports separately if their boundaries are missing.
+
+Run `python -I test_pulseplot.py BufferBoundaryTests` to exercise these cases.
+
 ## Optional QNX probe and pending target verification
 
 The following recipe targets **QNX SDP 8.0**, x86-64 in QEMU, using the QNX `qcc` compiler and `libslog2`. This recipe is pending validation. The bundled log is synthetic. Only the Windows analysis tool has been tested. The C probe has not been compiled or run in a QNX target environment.

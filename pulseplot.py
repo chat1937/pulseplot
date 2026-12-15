@@ -19,6 +19,8 @@ def analyze(lines, limit):
     if limit < 1:
         raise ValueError("The gap budget must be positive.")
     groups = defaultdict(list)
+    last_ms = {}
+    segments = defaultdict(int)
     skipped = 0
     for n, line in enumerate(lines, 1):
         if n > 150000:
@@ -30,8 +32,15 @@ def analyze(lines, limit):
             skipped += 1
             continue
         seconds, ms, process, buf, oldest, code, severity = match.groups()
+        # A buffer marker can arrive on any code. Establish continuity before
+        # grouping by code so even infrequent streams see the boundary.
+        clock_ms = 1000 * int(seconds) + int(ms)
+        channel = (process, buf)
+        if oldest or (channel in last_ms and clock_ms < last_ms[channel]):
+            segments[channel] += 1
+        last_ms[channel] = clock_ms
         key = (process, buf, int(code))
-        groups[key].append((1000 * int(seconds) + int(ms), n, bool(oldest), severity))
+        groups[key].append((clock_ms, n, segments[channel], severity))
     if not groups:
         raise ValueError("No valid slog2info -f -S rows. Omit -a and -t.")
     records = []
@@ -39,7 +48,7 @@ def analyze(lines, limit):
         gaps = []
         resets = 0
         for prev, cur in zip(events, events[1:]):
-            if cur[0] < prev[0] or cur[2]:
+            if cur[2] != prev[2]:
                 resets += 1
                 continue
             gaps.append((cur[0] - prev[0], prev[1], cur[1]))
